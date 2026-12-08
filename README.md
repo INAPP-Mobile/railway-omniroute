@@ -2,6 +2,10 @@
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/omniroute-1)
 
+![OmniRoute dashboard](assets/screenshot.png)
+
+*Screenshot from the upstream OmniRoute project.*
+
 ![OmniRoute OG Image](https://raw.githubusercontent.com/INAPP-Mobile/railway-omniroute/main/og-image.svg)
 
 OmniRoute is a unified AI proxy that routes any LLM through a single OpenAI-compatible endpoint. Deploy it on Railway to manage multiple AI providers, enable compression pipelines, and optimize your LLM usage with intelligent routing and fallback strategies.
