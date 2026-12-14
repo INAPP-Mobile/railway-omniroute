@@ -4,11 +4,12 @@ set -e
 # ── Adaptive V8 heap sizing ────────────────────────────────────────────────
 # Explicit OMNIROUTE_MEMORY_MB (both image defaults are intentionally blanked
 # in the Dockerfile) always wins. Otherwise derive heap from the container's
-# cgroup memory limit at 60%, floored at 614MB — the verified boot +
-# dashboard-render floor under a 1GB service cap.
+# cgroup memory limit at 60%, floored at 448MB (lowered from 614MB
+# 2026-12-14 memory trim; the floor only binds on services under ~750MB,
+# since 60% of 1GB is already 614MB). Unlimited containers keep 614MB.
 #
 # The floor is capped at the container's own limit. A 0.5GB service gets a
-# 307MB heap rather than a 614MB one: V8 sizing its heap ABOVE the cgroup limit
+# 307MB heap rather than a 448MB one: V8 sizing its heap ABOVE the cgroup limit
 # lets RSS grow past the limit before the collector runs, which is exactly the
 # cgroup OOM-kill -> restart -> healthcheck FAIL loop the template is fighting.
 # Sizing under the limit keeps the JS heap inside the container's budget and
@@ -36,9 +37,9 @@ if [ -z "$OMNIROUTE_MEMORY_MB" ]; then
   HEAP_MB=""
   if [ -n "$LIMIT_MB" ]; then
     HEAP_MB=$((LIMIT_MB * 60 / 100))
-    if [ "$HEAP_MB" -lt 614 ] 2>/dev/null; then
-      # Only apply the 614MB floor when the container can actually hold it.
-      HEAP_MB=614
+    if [ "$HEAP_MB" -lt 448 ] 2>/dev/null; then
+      # Only apply the 448MB floor when the container can actually hold it.
+      HEAP_MB=448
       if [ "$HEAP_MB" -gt "$LIMIT_MB" ] 2>/dev/null; then
         HEAP_MB=$LIMIT_MB
       fi

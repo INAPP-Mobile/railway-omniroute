@@ -62,7 +62,19 @@
     },
     {
       "name": "OMNIROUTE_MEMORY_MB",
-      "description": "Node.js heap size in MB. Leave empty for automatic sizing (60% of container memory, min 614MB). Set explicitly if you want a fixed heap, e.g. 2048 on a 4GB+ plan",
+      "description": "Node.js heap size in MB. Leave empty for automatic sizing (60% of container memory, min 448MB). Set explicitly if you want a fixed heap, e.g. 2048 on a 4GB+ plan",
+      "isOptional": true
+    },
+    {
+      "name": "OMNIROUTE_DISABLE_CREDENTIAL_HEALTH_CHECK",
+      "description": "Disable periodic background credential health checks (memory trim default). Set to false to re-enable.",
+      "defaultValue": "true",
+      "isOptional": true
+    },
+    {
+      "name": "OMNIROUTE_SQLITE_OPTIMIZE_ENABLED",
+      "description": "Run periodic SQLite optimize passes. Disabled by default as a memory trim; set to true to re-enable.",
+      "defaultValue": "false",
       "isOptional": true
     }
   ]

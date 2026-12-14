@@ -23,7 +23,7 @@ FROM diegosouzapw/omniroute:3.8.55@sha256:b0cd40ffb2e86e392191585ee06674bf9cbe51
 #   any allocation spike crosses the cgroup limit -> OOM-kill -> restart ->
 #   healthcheck FAIL. That is the dominant template failure mode.
 # - entrypoint derives heap from the container's cgroup memory limit (60%)
-#   with a 614MB floor, so Hobby/Pro services use their full allowance — an
+#   with a 448MB floor, so Hobby/Pro services use their full allowance — an
 #   explicitly-passed OMNIROUTE_MEMORY_MB (e.g. via the template form) wins.
 #   Blank the upstream-baked value first so the entrypoint can tell the
 #   difference between baked and user-provided. NODE_OPTIONS must be blanked
@@ -33,6 +33,14 @@ FROM diegosouzapw/omniroute:3.8.55@sha256:b0cd40ffb2e86e392191585ee06674bf9cbe51
 #   entrypoint actually computed for the service's memory limit.
 ENV OMNIROUTE_MEMORY_MB=""
 ENV NODE_OPTIONS=""
+
+# Low-risk memory trim (measured 2026-12-14: idle RSS 508MB baseline):
+# disable two background jobs whose absence users don't notice — periodic
+# credential health checks and SQLite optimize passes. Deployer-set Railway
+# variables override these image defaults, so either can be re-enabled by
+# setting it to false/true respectively in the service variables.
+ENV OMNIROUTE_DISABLE_CREDENTIAL_HEALTH_CHECK=true
+ENV OMNIROUTE_SQLITE_OPTIMIZE_ENABLED=false
 COPY --chmod=0755 railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 
 # OmniRoute runs on port 20128 by default
