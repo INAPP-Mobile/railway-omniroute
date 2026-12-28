@@ -12,7 +12,7 @@
 # 3.8.51 authoritative-live-catalog gate rejected every ollama-cloud model
 # ("not available in the active live catalog"). 3.8.52 points discovery at
 # https://ollama.com/api/tags and maps name/model -> id.
-FROM diegosouzapw/omniroute:3.8.55@sha256:b0cd40ffb2e86e392191585ee06674bf9cbe51b92069b273b00395e75c04ab4d
+FROM diegosouzapw/omniroute:3.8.56@sha256:8ec985a2da33731839d8c19810cc19736aee9907ef3869800e167918c090aded
 
 # Adaptive heap sizing (verified 2026-10-04 via cgroup-limit podman runs):
 # - upstream bakes OMNIROUTE_MEMORY_MB=1024 with a matching
